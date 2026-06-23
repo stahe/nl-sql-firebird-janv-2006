@@ -1,0 +1,1003 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-sql-firebird-janv-2006/firebird-handleiding.html">
+      
+      
+        <link rel="prev" href="inleiding.html">
+      
+      
+        <link rel="next" href="inleiding-tot-de-taal-sql.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. Firebird-handleiding - Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-firebird-handleiding" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" class="md-header__button md-logo" aria-label="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Firebird-handleiding
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" class="md-nav__button md-logo" aria-label="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Firebird-handleiding
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="firebird-handleiding.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Firebird-handleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-waar-is-firebird-te-vinden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Waar is Firebird te vinden?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-de-documentatie-over-fire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. De documentatie over Fire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-werken-met-sgbd-firebird-via-ib-expert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Werken met SGBD Firebird via IB- Expert
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-een-gegevenstabel-aanmaken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Een gegevenstabel aanmaken
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-gegevens-invoeren-in-een-tabel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Gegevens invoeren in een tabel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-de-editor-sql-van-ib-expert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. De editor SQL van [IB-Expert]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding-tot-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Inleiding tot de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-uitdrukkingen-in-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. De uitdrukkingen in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="relaties-tussen-tabellen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Relaties tussen tabellen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verdieping-in-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Verdieping in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="beheer-van-gelijktijdige-toegang-tot-gegevens.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Beheer van gelijktijdige toegang tot gegevens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-stuurprogramma-odbc-voor-firebird-installeren-en-gebruiken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Een stuurprogramma ODBC voor [Firebird] installeren en gebruiken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2-firebird-handleiding">2. <span style="color: #365f91"><strong>Firebird-handleiding</strong></span></h1>
+<p>Voordat we ingaan op de basisbeginselen van de taal SQL, laten we de lezer zien hoe Firebird SGBD en de grafische client IB-Expert geïnstalleerd kunnen worden.</p>
+<h2 id="21-waar-is-firebird-te-vinden">2.1. <span style="color: #4f81bd">Waar is Firebird te vinden?</span></h2>
+<p>De hoofdwebsite van<span id="firebird" name="firebird" class="odt-bookmark-anchor"></span> Firebird is [http://firebird.sourceforge.net/]. De downloadpagina biedt de volgende links (april 2005):</p>
+<p><img src="images/100000000000029C000001F5CFB40258.png" width="467" height="351" style="width:12.363cm;height:9.278cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029C000001F5CFB40258.png" /></p>
+<p>U dient de volgende bestanden te downloaden:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>firebird-win32
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SGBD voor Windows</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>firebird-net-provider
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">een klassenbibliotheek voor .NET-toepassingen waarmee toegang tot de SGBD mogelijk is zonder gebruik te maken van een stuurprogramma ODBC.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>firebird-ODBC-driver
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">de Firebird-driver ODBC</div></td></tr></table>
+
+<p>Installeer deze onderdelen. De SGBD wordt geïnstalleerd in een map waarvan de inhoud er ongeveer als volgt uitziet:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016C000000F954F34DD9.png" width="291" height="199" style="display:inline-block; margin:4px;width:7.694cm;height:5.267cm;" class="odt-zoomable" data-zoom-src="images/100000000000016C000000F954F34DD9.png" /></td></tr></table>
+
+<p>De binaire bestanden bevinden zich in de map [bin]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000980000018EB6B815A2.png" width="106" height="278" style="display:inline-block; margin:4px;width:2.817cm;height:7.368cm;" class="odt-zoomable" data-zoom-src="images/10000000000000980000018EB6B815A2.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fbguard.exe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">hiermee kan SGBD worden gestart/gestopt</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>isql.exe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">een commandoregelclient waarmee databases kunnen worden beheerd</div></td></tr></table>
+
+<p>Merk op dat de beheerder van SGBD standaard [SYSDBA] heet en dat zijn wachtwoord [masterkey] is. Er zijn menu&#x27;s geïnstalleerd in [Démarrer]:</p>
+<p><img src="images/10000000000000B50000005C44F7E193.png" width="181" height="92" style="width:4.782cm;height:2.427cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000B50000005C44F7E193.png" /></p>
+<p>Met de optie [Firebird Guardian] kun je SGBD starten/stoppen. Na het starten blijft het pictogram van SGBD in de Windows-taakbalk staan:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000340000002BBE55685B.png" width="52" height="43" style="display:inline-block; margin:4px;width:1.374cm;height:1.132cm;" class="odt-zoomable" data-zoom-src="images/10000000000000340000002BBE55685B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000B1000000517CF578E2.png" width="177" height="81" style="display:inline-block; margin:4px;width:4.676cm;height:2.136cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B1000000517CF578E2.png" /></td></tr></table>
+
+<p>Om Firebird-databases aan te maken en te beheren met de opdrachtregelclient [isql.exe], dient u de documentatie te raadplegen die bij het product is geleverd in de map [doc].</p>
+<p><span id="ibexpert1" name="ibexpert1" class="odt-bookmark-anchor"></span>
+<span id="docfirebird" name="docfirebird" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-de-documentatie-over-fire">2.2. <span style="color: #4f81bd"><strong>De documentatie over Fire</strong></span></h2>
+<p>De documentatie over Firebird en de taal SQL is te vinden op de website van Firebird (januari 2006):</p>
+<p><img src="images/100000000000024000000101E38316E1.png" width="461" height="206" style="width:12.188cm;height:5.438cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024000000101E38316E1.png" /></p>
+<p>Er zijn diverse handleidingen beschikbaar in het Engels:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Firebird 1.5 Quick Start Guide
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">om aan de slag te gaan met FB</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Firebird 1.5 Error Codes
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">om de foutcodes te begrijpen die door FB worden geretourneerd</div></td></tr></table>
+
+<p>Er zijn ook handleidingen voor training in de taal SQL beschikbaar:</p>
+<p><img src="images/10000000000002B800000109096DAA6C.png" width="487" height="186" style="width:12.889cm;height:4.909cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002B800000109096DAA6C.png" /></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Data Definition Guide
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">om te ontdekken hoe u tabellen kunt aanmaken, welke gegevenstypen u kunt gebruiken, ...</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Language Reference
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">de referentiegids om SQL te leren met Firebird</div></td></tr></table>
+
+<p>Een snelle manier om met Firebird te werken en de taal SQL te leren, is door gebruik te maken van een grafische client. Een voorbeeld hiervan is IB-Expert, dat in de volgende paragraaf wordt beschreven.</p>
+<p><span id="ibexpert" name="ibexpert" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-werken-met-sgbd-firebird-via-ib-expert">2.3. <span style="color: #4f81bd"><strong>Werken met SGBD Firebird via IB-</strong> <strong>Expert</strong></span></h2>
+<p>De hoofdwebsite van IB-Expert is [http://www.ibexpert.com/]. Op de downloadpagina staan de volgende links:</p>
+<p><img src="images/10000000000001D0000001AC51C2A46D.png" width="324" height="300" style="width:8.585cm;height:7.927cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D0000001AC51C2A46D.png" /></p>
+<p>We kiezen de gratis versie [Personal Edition]. Zodra deze is gedownload en geïnstalleerd, beschikken we over een map die er ongeveer zo uitziet:</p>
+<p><img src="images/100000000000017200000145CD603301.png" width="259" height="227" style="width:6.84cm;height:6.013cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017200000145CD603301.png" /></p>
+<p>Het uitvoerbare bestand is [ibexpert.exe]. Normaal gesproken is er een snelkoppeling beschikbaar in het menu [Démarrer]:</p>
+<p><img src="images/10000000000001B200000058D089D858.png" width="304" height="62" style="width:8.038cm;height:1.628cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B200000058D089D858.png" /></p>
+<p>Zodra IBExpert is gestart, verschijnt het volgende venster:</p>
+<p><img src="images/100000000000011C000000C2791DD7B5.png" width="199" height="136" style="width:5.253cm;height:3.586cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000011C000000C2791DD7B5.png" /></p>
+<p>Laten we de optie [Database/Create Database]<span id="createdatabase" name="createdatabase" class="odt-bookmark-anchor"></span> gebruiken om een database aan te maken:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Server
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">kan [local] of [remote] zijn. Hier staat onze server op dezelfde machine als [IBExpert]. We kiezen dus [local]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Database
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">gebruik de knop van het type [dossier] in de keuzelijst om het databasebestand aan te wijzen. Firebird slaat de hele database op in één enkel bestand. Dat is een van de voordelen ervan. We verplaatsen de database van de ene computer naar de andere door het bestand simpelweg te kopiëren. Het achtervoegsel [.gdb] wordt automatisch toegevoegd.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Username
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>SYSDBA </b>is de standaardbeheerder van de huidige Firebird-distributies</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Password
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>masterkey </b>is het wachtwoord van de beheerder SYSDBA van de huidige Firebird-distributies</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Dialect
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">het te gebruiken dialect SQL</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Register Database
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">als het vakje is aangevinkt, zal IBExpert een link naar de aangemaakte database weergeven nadat deze is aangemaakt</div></td></tr></table>
+
+<p>Als u op de knop [OK] voor het aanmaken klikt, krijgt u de volgende waarschuwing:</p>
+<p><img src="images/100000000000016100000081ABF4648E.png" width="247" height="90" style="width:6.537cm;height:2.383cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016100000081ABF4648E.png" /></p>
+<p>dan hebt u Firebird niet gestart. Start het programma. Er verschijnt een nieuw venster:</p>
+<p><img src="images/10000000000002BF00000122360041C0.png" width="492" height="203" style="width:13.014cm;height:5.364cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BF00000122360041C0.png" /></p>
+<p><span id="dbarticles" name="dbarticles" class="odt-bookmark-anchor"></span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Charset
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Te gebruiken lettertypefamilie. Hoewel de bovenstaande schermafbeelding geen informatie weergeeft, is het raadzaam om in de vervolgkeuzelijst de familie [ISO-8859-1] te selecteren, waarmee u Latijnse letters met accenten kunt gebruiken.</div></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Server version
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">[IBExpert] kan verschillende van Interbase afgeleide SGBD-versies verwerken. Selecteer de versie van Firebird die u hebt geïnstalleerd:</div><img src="images/10000000000001E300000044A1D6FA65.png" width="338" height="47" style="display:inline-block; margin:4px;width:8.934cm;height:1.252cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E300000044A1D6FA65.png" /></td></tr></table>
+
+<p>Zodra dit nieuwe venster door [Register] is gevalideerd, krijgen we het volgende resultaat:</p>
+<p><img src="images/100000000000013A000000D07E511B2E.png" width="251" height="166" style="width:6.634cm;height:4.392cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013A000000D07E511B2E.png" /></p>
+<p>Om toegang te krijgen tot de aangemaakte database, hoeft u alleen maar op de link te dubbelklikken. IBExpert toont dan een boomstructuur die toegang geeft tot de eigenschappen van de database:</p>
+<p><img src="images/100000000000013B000000FBEC216B48.png" width="220" height="176" style="width:5.824cm;height:4.646cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013B000000FBEC216B48.png" /></p>
+<h2 id="24-een-gegevenstabel-aanmaken">2.4. <span style="color: #4f81bd">Een gegevenstabel aanmaken</span></h2>
+<p>Laten we een tabel aanmaken. Klik met de rechtermuisknop op [Tables] (zie bovenstaand venster) en kies de optie [New Table]. Je krijgt dan het venster te zien waarin je de eigenschappen van de tabel kunt instellen:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000025C0000011864B71078.png" width="302" height="140" style="display:inline-block; margin:4px;width:7.99cm;height:3.704cm;" class="odt-zoomable" data-zoom-src="images/100000000000025C0000011864B71078.png" /></td></tr></table>
+
+<p>Laten we beginnen met de tabel de naam [ARTICLES] te geven via het invoerveld [1]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000257000001547586EAE1.png" width="300" height="170" style="display:inline-block; margin:4px;width:7.925cm;height:4.498cm;" class="odt-zoomable" data-zoom-src="images/1000000000000257000001547586EAE1.png" /></td></tr></table>
+
+<p>Gebruik het invoerveld [2] om een primaire sleutel [ID] te definiëren:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001DC000000E2D6A28434.png" width="238" height="113" style="display:inline-block; margin:4px;width:6.297cm;height:2.99cm;" class="odt-zoomable" data-zoom-src="images/10000000000001DC000000E2D6A28434.png" /></td></tr></table>
+
+<p>Een veld wordt tot primaire sleutel gemaakt door te dubbelklikken op het veld [PK] (Primary Key). Laten we velden toevoegen met de knop boven [3]:</p>
+<p><img src="images/1000000000000235000000E89CC75685.png" width="452" height="185" style="width:11.952cm;height:4.905cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000235000000E89CC75685.png" /></p>
+<p>Zolang we onze definitie niet hebben ‘gecompileerd’, wordt de tabel niet aangemaakt. Gebruik de knop [Compile] hierboven om de definitie van de tabel te voltooien. IBExpert bereidt de query’s SQL voor om de tabel te genereren en vraagt om bevestiging:</p>
+<p><img src="images/10000000000001F000000156BF4EB358.png" width="397" height="274" style="width:10.493cm;height:7.239cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F000000156BF4EB358.png" /></p>
+<p>Interessant genoeg toont IBExpert de SQL-query&#x27;s weer die het heeft uitgevoerd. Zo kun je niet alleen de taal SQL leren, maar ook het eventueel gebruikte, mogelijk eigen dialect SQL. Met de knop [Commit] kan de lopende transactie worden bevestigd, met [Rollback] kan deze worden geannuleerd. Hier accepteren we deze met [Commit]. Zodra dit is gebeurd, voegt IBExpert de aangemaakte tabel toe aan de boomstructuur van onze database:</p>
+<p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.851cm;height:4.888cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
+<p>Door op de tabel te dubbelklikken, krijgen we toegang tot de eigenschappen ervan:</p>
+<p><img src="images/100000000000024E000000C80B48A012.png" width="413" height="140" style="width:10.929cm;height:3.697cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000024E000000C80B48A012.png" /></p>
+<p>Via het paneel [Constraints] kunnen we nieuwe integriteitsregels aan de tabel toevoegen. Laten we dit openen:</p>
+<p><img src="images/100000000000029300000059883C8C55.png" width="461" height="62" style="width:12.199cm;height:1.64cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029300000059883C8C55.png" /></p>
+<p>We zien hier de primaire sleutelbeperking die we hebben aangemaakt. We kunnen nog andere beperkingen toevoegen:</p>
+<ul>
+<li>vreemde sleutels [Foreign Keys]</li>
+<li>veldintegriteitsbeperkingen [Checks]</li>
+<li>veld-uniciteitsbeperkingen [Uniques]</li>
+</ul>
+<p>Laten we het volgende vermelden:</p>
+<ul>
+<li>de velden [ID, PRIX, STOCKACTUEL, STOKMINIMUM] moeten groter zijn dan 0</li>
+<li>het veld [NOM] moet niet-leeg en uniek zijn</li>
+</ul>
+<p>Laten we het paneel [Checks] openen en met de rechtermuisknop klikken in het gedeelte voor het definiëren van beperkingen om een nieuwe beperking toe te voegen:</p>
+<p><img src="images/1000000000000160000000A5AD45096D.png" width="246" height="115" style="width:6.514cm;height:3.055cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000160000000A5AD45096D.png" /></p>
+<p>Laten we de gewenste beperkingen definiëren:</p>
+<p><img src="images/10000000000000F6000000CC296F6CC5.png" width="197" height="163" style="width:5.207cm;height:4.318cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000CC296F6CC5.png" /></p>
+<p>Merk op dat de beperking [NOM&lt;&gt;&#x27;&#x27;] hierboven twee apostrofs gebruikt in plaats van aanhalingstekens. Compileren we deze beperkingen met de knop [Compile] hierboven:</p>
+<p><img src="images/10000000000001EB000000E85058E006.png" width="343" height="162" style="width:9.084cm;height:4.295cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EB000000E85058E006.png" /></p>
+<p>Ook hier geeft IBExpert nuttige informatie door de query&#x27;s SQL weer te geven die het heeft uitgevoerd. Laten we nu naar het paneel [Constraints/Uniques] gaan om aan te geven dat de naam uniek moet zijn. Dit betekent dat dezelfde naam niet twee keer in de tabel mag voorkomen.</p>
+<p><img src="images/10000000000001C3000000B94989C09B.png" width="315" height="130" style="width:8.341cm;height:3.429cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C3000000B94989C09B.png" /></p>
+<p>Laten we de beperking definiëren:</p>
+<p><img src="images/100000000000018B0000008A85D0443A.png" width="276" height="97" style="width:7.306cm;height:2.554cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018B0000008A85D0443A.png" /></p>
+<p>Laten we deze vervolgens compileren. Als dat gedaan is, openen we het paneel [DDL] (Data Definition Language) van de tabel [ARTICLES]: </p>
+<p><img src="images/1000000000000235000000587021FF84.png" width="452" height="70" style="width:11.952cm;height:1.852cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000235000000587021FF84.png" /></p>
+<p>Dit paneel geeft de code SQL weer waarmee de tabel met al zijn beperkingen wordt gegenereerd. We kunnen deze code in een script opslaan om hem later opnieuw uit te voeren:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SET</span><span class="w"> </span><span class="k">SQL</span><span class="w"> </span><span class="n">DIALECT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">SET</span><span class="w"> </span><span class="k">NAMES</span><span class="w"> </span><span class="k">NONE</span><span class="p">;</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="n">ID</span><span class="w">            </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="n">NOM</span><span class="w">           </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">    </span><span class="n">PRIX</span><span class="w">          </span><span class="n">DOUBLE</span><span class="w"> </span><span class="k">PRECISION</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">    </span><span class="n">STOCKACTUEL</span><span class="w">   </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">    </span><span class="n">STOCKMINIMUM</span><span class="w">  </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="p">);</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">CHK_ID</span><span class="w"> </span><span class="k">check</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">CHK_PRIX</span><span class="w"> </span><span class="k">check</span><span class="w"> </span><span class="p">(</span><span class="n">PRIX</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">CHK_STOCKACTUEL</span><span class="w"> </span><span class="k">check</span><span class="w"> </span><span class="p">(</span><span class="n">STOCKACTUEL</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">CHK_STOCKMINIMUM</span><span class="w"> </span><span class="k">check</span><span class="w"> </span><span class="p">(</span><span class="n">STOCKMINIMUM</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">CHK_NOM</span><span class="w"> </span><span class="k">check</span><span class="w"> </span><span class="p">(</span><span class="n">NOM</span><span class="o">&lt;&gt;</span><span class="s1">&#39;&#39;</span><span class="p">);</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">UNQ_NOM</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">NOM</span><span class="p">);</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ARTICLES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_ARTICLES</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">);</span>
+</code></pre></div>
+<h2 id="25-gegevens-invoeren-in-een-tabel">2.5. <span style="color: #4f81bd">Gegevens invoeren in een tabel</span></h2>
+<p>Het is nu tijd om gegevens in de tabel [ARTICLES] in te voeren. Hiervoor gebruiken we het bijbehorende paneel [Data]:</p>
+<p><img src="images/10000000000001CC0000009C5D747458.png" width="318" height="112" style="width:8.401cm;height:2.97cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CC0000009C5D747458.png" /></p>
+<p>De gegevens worden ingevoerd door te dubbelklikken op de invoervelden van elke rij in de tabel. Met de knop [+] wordt een nieuwe rij toegevoegd, met de knop [-] wordt een rij verwijderd. Deze bewerkingen vinden plaats in een transactie die wordt bevestigd met de knop [Commit Transaction] (zie hierboven). Zonder deze bevestiging gaan de gegevens verloren.</p>
+<p><span id="editeursql" name="editeursql" class="odt-bookmark-anchor"></span></p>
+<h2 id="26-de-editor-sql-van-ib-expert">2.6. <span style="color: #4f81bd">De editor SQL van [IB-Expert]</span></h2>
+<p>Met de taal SQL (Structured Query Language) kan een gebruiker:</p>
+<ol>
+<li>tabellen aan te maken door het type gegevens dat erin wordt opgeslagen en de voorwaarden waaraan deze gegevens moeten voldoen te specificeren</li>
+</ol>
+<ol start="2">
+  <li>gegevens in te voeren
+  </li>
+  <li>bepaalde gegevens te wijzigen
+  </li>
+  <li>andere gegevens te verwijderen
+  </li>
+  <li>de inhoud ervan te gebruiken om informatie te verkrijgen
+  </li>
+  <li>...
+  </li>
+</ol>
+
+<p>Met IBExpert kan een gebruiker de bewerkingen 1 tot en met 4 grafisch uitvoeren. Dat hebben we zojuist gezien. Wanneer de database veel tabellen bevat met elk honderden rijen, is er behoefte aan informatie die visueel moeilijk te verkrijgen is. Stel bijvoorbeeld dat een onlinewinkel duizenden kopers per maand heeft. Alle aankopen worden in een database geregistreerd. Na zes maanden blijkt dat product „X” defect is. Men wil contact opnemen met alle mensen die het hebben gekocht, zodat ze het product kunnen terugsturen voor een gratis omruiling. Hoe vind je de adressen van deze kopers?</p>
+<ol>
+  <li>Je kunt alle tabellen visueel doorlopen en naar deze kopers zoeken. Dat kost een paar uur.
+  </li>
+  <li>Men kan een opdracht SQL uitvoeren, die binnen enkele seconden de lijst met deze personen oplevert
+  </li>
+</ol>
+
+<p>De taal SQL is nuttig zodra </p>
+<ul>
+  <li>de hoeveelheid gegevens in de tabellen groot is
+  </li>
+  <li>er veel tabellen zijn die onderling gekoppeld zijn
+  </li>
+  <li>de te verkrijgen informatie over meerdere tabellen is verspreid
+  </li>
+  <li>...
+  </li>
+</ul>
+
+<p>We presenteren nu de editor SQL van IBExpert. Deze is toegankelijk via de optie [Tools/SQL Editor] of [F12]:</p>
+<p><img src="images/10000000000001BD0000005547C3D716.png" width="356" height="68" style="width:9.414cm;height:1.794cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BD0000005547C3D716.png" /></p>
+<p>We krijgen dan toegang tot een geavanceerde query-editor SQL waarmee we met query&#x27;s kunnen experimenteren. Laten we een query invoeren:</p>
+<p><img src="images/10000000000001A40000007268367E9D.png" width="313" height="82" style="width:8.274cm;height:2.166cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A40000007268367E9D.png" /></p>
+<p>We voeren de query SQL uit met de knop [Execute] hierboven. We krijgen het volgende resultaat:</p>
+<p><img src="images/100000000000017300000062A2B8745F.png" width="296" height="78" style="width:7.844cm;height:2.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017300000062A2B8745F.png" /></p>
+<p>Hierboven toont het tabblad [Results] de resultatentabel van de opdracht SQL [Select]. Om een nieuwe opdracht SQL te geven, hoeft u alleen maar terug te gaan naar het tabblad [Edit]. Daar vindt u dan de opdracht SQL die is uitgevoerd.</p>
+<p><img src="images/100000000000018300000031CA59D8D9.png" width="309" height="39" style="width:8.184cm;height:1.035cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018300000031CA59D8D9.png" /></p>
+<p>Verschillende knoppen op de werkbalk zijn handig:</p>
+<ul>
+  <li>met de knop [New Query] kun je naar een nieuwe zoekopdracht SQL gaan:
+  </li>
+</ul>
+
+<p><img src="images/100000000000029F0000005C9684C2EA.png" width="537" height="74" style="width:14.196cm;height:1.946cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029F0000005C9684C2EA.png" /></p>
+<p>Je krijgt dan een lege bewerkingspagina te zien:</p>
+<p><img src="images/10000000000001D2000000602D426AED.png" width="372" height="77" style="width:9.855cm;height:2.025cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D2000000602D426AED.png" /></p>
+<p>Vervolgens kun je een nieuwe opdracht invoeren: SQL:</p>
+<p><img src="images/10000000000001FD00000062A7B296AF.png" width="407" height="78" style="width:10.767cm;height:2.066cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD00000062A7B296AF.png" /></p>
+<p>en deze uitvoeren:</p>
+<p><img src="images/1000000000000155000000917F327163.png" width="273" height="116" style="width:7.216cm;height:3.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000155000000917F327163.png" /></p>
+<p>Laten we teruggaan naar het tabblad [Edit]. De verschillende uitgevoerde opdrachten SQL worden opgeslagen door [IB-xpert]. Met de knop [Previous Query] kunt u terugkeren naar een eerder verzonden opdracht SQL:</p>
+<p><img src="images/100000000000026D00000061DEA33AFC.png" width="496" height="77" style="width:13.134cm;height:2.046cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000026D00000061DEA33AFC.png" /></p>
+<p>Je keert dan terug naar de vorige aanvraag:</p>
+<p><img src="images/10000000000001E60000006B452EDD3F.png" width="389" height="85" style="width:10.289cm;height:2.258cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E60000006B452EDD3F.png" /></p>
+<p>Met de knop [Next Query] gaat u naar de volgende opdracht SQL:</p>
+<p><img src="images/100000000000029F00000065D5ED7FF5.png" width="537" height="81" style="width:14.196cm;height:2.136cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029F00000065D5ED7FF5.png" /></p>
+<p>We vinden dan de opdracht SQL, die in de lijst met opgeslagen opdrachten volgt op SQL:</p>
+<p><img src="images/10000000000002A200000063CA8D040D.png" width="539" height="79" style="width:14.265cm;height:2.096cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002A200000063CA8D040D.png" /></p>
+<p>Met de knop [Delete Query] kunt u een opdracht SQL uit de lijst met opgeslagen opdrachten verwijderen:</p>
+<p><img src="images/10000000000002CD000000680FEA2EB7.png" width="574" height="83" style="width:15.175cm;height:2.196cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002CD000000680FEA2EB7.png" /></p>
+<p>Met de knop [Clear Current Query] kunt u de inhoud van de editor voor de weergegeven opdracht SQL wissen:</p>
+<p><img src="images/100000000000029800000069D9E21A4C.png" width="531" height="84" style="width:14.046cm;height:2.215cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029800000069D9E21A4C.png" /></p>
+<p>Met de knop [Commit] kunt u de wijzigingen in de database definitief opslaan:</p>
+<p><img src="images/1000000000000330000000641FC053DE.png" width="571" height="70" style="width:15.106cm;height:1.847cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000330000000641FC053DE.png" /></p>
+<p>Met de knop [RollBack] kunt u de wijzigingen in de database ongedaan maken die sinds de laatste [Commit] zijn aangebracht. Als er sinds de verbinding met de database geen [Commit] is uitgevoerd, worden de wijzigingen die sinds deze verbinding zijn aangebracht ongedaan gemaakt.</p>
+<p><img src="images/10000000000002310000005FC55916CB.png" width="448" height="76" style="width:11.864cm;height:2.006cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002310000005FC55916CB.png" /></p>
+<p>Laten we een voorbeeld nemen. Voeg een nieuwe rij toe aan de tabel:</p>
+<p><img src="images/10000000000002E700000035322F0A87.png" width="630" height="45" style="width:16.669cm;height:1.184cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002E700000035322F0A87.png" /></p>
+<p>De opdracht SQL wordt uitgevoerd, maar er verschijnt niets op het scherm. We weten niet of de invoeging heeft plaatsgevonden. Om dit te controleren, voeren we de opdracht SQL uit, die volgt op [New Query]:</p>
+<p><img src="images/100000000000015700000063216F4977.png" width="274" height="79" style="width:7.255cm;height:2.096cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015700000063216F4977.png" /></p>
+<p>We krijgen met [Execute] het volgende resultaat:</p>
+<p><img src="images/100000000000018D000000802CABE41B.png" width="317" height="102" style="width:8.396cm;height:2.706cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018D000000802CABE41B.png" /></p>
+<p>De rij is dus inderdaad ingevoegd. Laten we de inhoud van de tabel nu op een andere manier bekijken. Dubbelklik op de tabel [ARTICLES] in de database-explorer:</p>
+<p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.849cm;height:4.886cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
+<p>We krijgen de volgende tabel te zien:</p>
+<p><img src="images/10000000000001FD000000A077F4A88B.png" width="407" height="128" style="width:10.767cm;height:3.385cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000A077F4A88B.png" /></p>
+<p>Met de pijlknop hierboven kun je de tabel vernieuwen. Na het vernieuwen verandert de bovenstaande tabel niet. Het lijkt alsof de nieuwe rij niet is ingevoegd. Laten we teruggaan naar de editor SQL (F12) en vervolgens de opdracht SQL, die is gegenereerd met de knop [Commit], bevestigen:</p>
+<p><img src="images/10000000000002970000006671498947.png" width="530" height="81" style="width:14.025cm;height:2.155cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002970000006671498947.png" /></p>
+<p>Als dit is gebeurd, gaan we terug naar de tabel [ARTICLES]. We zien dat er niets is veranderd, zelfs niet bij gebruik van de knop [Refresh]:</p>
+<p><img src="images/10000000000001FD000000A077F4A88B.png" width="407" height="128" style="width:10.767cm;height:3.385cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FD000000A077F4A88B.png" /></p>
+<p>Laten we hierboven het tabblad [Fields] openen en vervolgens teruggaan naar het tabblad [Data]. Deze keer wordt de ingevoegde regel correct weergegeven:</p>
+<p><img src="images/10000000000001B9000000814572FAEE.png" width="352" height="103" style="width:9.324cm;height:2.727cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B9000000814572FAEE.png" /></p>
+<p>Wanneer de uitvoering van de verschillende opdrachten SQL begint, opent de editor een zogenaamde <strong>transactie</strong> in de database. De wijzigingen die door deze opdrachten SQL van de editor SQL worden aangebracht, zijn alleen zichtbaar zolang men in dezelfde editor SQL blijft (men kan er meerdere openen). Het is alsof de editor SQL niet op de daadwerkelijke database werkt, maar op een eigen kopie daarvan. In werkelijkheid verloopt het niet precies op deze manier, maar dit beeld kan ons helpen het begrip ‘transactie’ te begrijpen. Alle wijzigingen die tijdens een transactie in de kopie worden aangebracht, worden pas in de daadwerkelijke database zichtbaar nadat ze zijn bevestigd met een [Commit Transaction]. De lopende transactie is dan beëindigd en er begint een nieuwe transactie.</p>
+<p>De wijzigingen die tijdens een transactie zijn aangebracht, kunnen worden teruggedraaid met een bewerking genaamd [Rollback]. Laten we het volgende experiment uitvoeren. Laten we een nieuwe transactie starten (dit doet u door [Commit] uit te voeren op de huidige transactie) met de volgende opdracht SQL:</p>
+<p><img src="images/10000000000000D400000066029FD8BA.png" width="170" height="81" style="width:4.486cm;height:2.155cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D400000066029FD8BA.png" /></p>
+<p>Laten we deze opdracht uitvoeren, die alle rijen uit de tabel [ARTICLES] verwijdert, en vervolgens [New Query] uitvoeren, de volgende nieuwe opdracht SQL:</p>
+<p><img src="images/10000000000001540000004755A4DBBF.png" width="272" height="57" style="width:7.195cm;height:1.496cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001540000004755A4DBBF.png" /></p>
+<p>We krijgen het volgende resultaat:</p>
+<p><img src="images/10000000000002240000007C2F998A16.png" width="438" height="99" style="width:11.596cm;height:2.616cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002240000007C2F998A16.png" /></p>
+<p>Alle rijen zijn verwijderd. Laten we niet vergeten dat dit is gedaan op een kopie van de tabel [ARTICLES]. Om dit te controleren, dubbelklikken we op de tabel [ARTICLES] hieronder:</p>
+<p><img src="images/100000000000013C0000010895A3EEDA.png" width="221" height="185" style="width:5.851cm;height:4.888cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013C0000010895A3EEDA.png" /></p>
+<p>en bekijken we het tabblad [Data]:</p>
+<p><img src="images/10000000000001A3000000AEDB946E10.png" width="335" height="139" style="width:8.867cm;height:3.676cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A3000000AEDB946E10.png" /></p>
+<p>Zelfs als we de knop [Refresh] gebruiken of naar het tabblad [Fields] gaan om vervolgens terug te keren naar het tabblad [Data], verandert de bovenstaande inhoud niet. Dit is al uitgelegd. We bevinden ons in een andere transactie die met een eigen kopie werkt. Laten we nu teruggaan naar de editor SQL (F12) en de knop [RollBack] gebruiken om de uitgevoerde regelverwijderingen ongedaan te maken:</p>
+<p><img src="images/10000000000002AF000000610C034AD3.png" width="549" height="77" style="width:14.534cm;height:2.046cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002AF000000610C034AD3.png" /></p>
+<p>We worden gevraagd om te bevestigen:</p>
+<p><img src="images/10000000000000C5000000886744B44B.png" width="138" height="95" style="width:3.646cm;height:2.517cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C5000000886744B44B.png" /></p>
+<p>Bevestig dit. De editor SQL bevestigt dat de wijzigingen zijn ongedaan gemaakt:</p>
+<p><img src="images/1000000000000151000000A5EBC33000.png" width="269" height="132" style="width:7.126cm;height:3.485cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000151000000A5EBC33000.png" /></p>
+<p>Laten we het bovenstaande verzoek SQL nogmaals uitvoeren om dit te controleren. We zien dat de regels die waren verwijderd, weer terug zijn:</p>
+<p><img src="images/100000000000018C0000009F53376765.png" width="317" height="127" style="width:8.378cm;height:3.369cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018C0000009F53376765.png" /></p>
+<p>De bewerking [Rollback] heeft de kopie waaraan de editor SQL werkt, teruggebracht naar de toestand waarin deze zich aan het begin van de transactie bevond.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 Ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

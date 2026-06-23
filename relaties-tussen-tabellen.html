@@ -1,0 +1,889 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-sql-firebird-janv-2006/relaties-tussen-tabellen.html">
+      
+      
+        <link rel="prev" href="de-uitdrukkingen-in-de-taal-sql.html">
+      
+      
+        <link rel="next" href="verdieping-in-de-taal-sql.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>5. Relaties tussen tabellen - Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-relaties-tussen-tabellen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" class="md-header__button md-logo" aria-label="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Relaties tussen tabellen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" class="md-nav__button md-logo" aria-label="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="firebird-handleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Firebird-handleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding-tot-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Inleiding tot de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-uitdrukkingen-in-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. De uitdrukkingen in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Relaties tussen tabellen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="relaties-tussen-tabellen.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Relaties tussen tabellen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-vreemde-sleutels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Vreemde sleutels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-join-bewerkingen-tussen-twee-tabellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Join-bewerkingen tussen twee tabellen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verdieping-in-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Verdieping in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="beheer-van-gelijktijdige-toegang-tot-gegevens.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Beheer van gelijktijdige toegang tot gegevens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-stuurprogramma-odbc-voor-firebird-installeren-en-gebruiken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Een stuurprogramma ODBC voor [Firebird] installeren en gebruiken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-relaties-tussen-tabellen">5. <span style="color: #365f91">Relaties tussen tabellen</span></h1>
+<h2 id="51-vreemde-sleutels">5.1. <span style="color: #4f81bd">Vreemde sleutels</span></h2>
+<p>Een relationele database is een verzameling tabellen die onderling via relaties met elkaar zijn verbonden. Laten we een voorbeeld nemen dat is geïnspireerd op de vorige tabel [BIBLIO], waarvan de structuur als volgt was:</p>
+<p><img src="images/100000000000014D0000008AB26B6EA2.png" width="266" height="110" style="width:7.049cm;height:2.917cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014D0000008AB26B6EA2.png" /></p>
+<p>Een voorbeeld van de inhoud was als volgt:</p>
+<p><img src="images/1000000000000200000000AAB5E71811.png" width="410" height="136" style="width:10.839cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AAB5E71811.png" /></p>
+<p>Misschien willen we informatie over de verschillende auteurs van deze werken, bijvoorbeeld hun <em>nom</em> en <em>prénom</em>, hun <em>geboortedatum</em> en hun <em>nationalité</em>. Laten we zo’n tabel aanmaken. Klik met de rechtermuisknop op [DBBIBLIO / Tables] en kies vervolgens de optie [New Table]:</p>
+<p><img src="images/10000000000001500000018E88305495.png" width="269" height="318" style="width:7.108cm;height:8.419cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001500000018E88305495.png" /></p>
+<p>Laten we nu de volgende tabel [AUTEURS] aanmaken:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000008C0000006539F73B1A.png" width="112" height="81" style="display:inline-block; margin:4px;width:2.958cm;height:2.138cm;" class="odt-zoomable" data-zoom-src="images/100000000000008C0000006539F73B1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000145000000673D89D830.png" width="260" height="82" style="display:inline-block; margin:4px;width:6.877cm;height:2.178cm;" class="odt-zoomable" data-zoom-src="images/1000000000000145000000673D89D830.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>id
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">primaire sleutel van de tabel – dient om een rij op unieke wijze te identificeren</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nom
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">naam van de auteur</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>prénom
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">voornaam van de auteur, indien van toepassing</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>date_naissance
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn geboortedatum</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nationalite
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zijn land van herkomst</div></td></tr></table>
+
+<p>De inhoud van de tabel [AUTEURS] zou als volgt kunnen zijn:</p>
+<p><img src="images/10000000000001770000009CA8D7412F.png" width="300" height="125" style="width:7.938cm;height:3.298cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001770000009CA8D7412F.png" /></p>
+<p>Laten we teruggaan naar de tabel [BIBLIO] en de inhoud ervan:</p>
+<p><img src="images/1000000000000200000000AAB5E71811.png" width="410" height="136" style="width:10.839cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AAB5E71811.png" /></p>
+<p>In de kolom [AUTEUR] van de tabel is het niet meer nodig om de naam van de auteur te vermelden. Het is beter om het nummer (id) te vermelden dat hij heeft in de tabel [AUTEURS]. Laten we daarom een nieuwe tabel aanmaken met de naam [LIVRES]. Om deze aan te maken, gebruiken we het script [biblio.sql] dat in paragraaf<a href="inleiding-tot-de-taal-sql.html#bibliosql"><u><span style="color: #0563c1"> 3.14</span></u></a> is aangemaakt. We laden dit script met de tool [Script Executive, Ctrl-F12]:</p>
+<p><img src="images/10000000000001CE000000C03DB2BA7D.png" width="370" height="153" style="width:9.779cm;height:4.059cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CE000000C03DB2BA7D.png" /></p>
+<p>We passen het script voor het aanmaken van de tabel BIBLIO aan, zodat het overeenkomt met dat van de tabel LIVRES:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span>
+<span class="normal"><a href="#__codelineno-5-16">16</a></span>
+<span class="normal"><a href="#__codelineno-5-17">17</a></span>
+<span class="normal"><a href="#__codelineno-5-18">18</a></span>
+<span class="normal"><a href="#__codelineno-5-19">19</a></span>
+<span class="normal"><a href="#__codelineno-5-20">20</a></span>
+<span class="normal"><a href="#__codelineno-5-21">21</a></span>
+<span class="normal"><a href="#__codelineno-5-22">22</a></span>
+<span class="normal"><a href="#__codelineno-5-23">23</a></span>
+<span class="normal"><a href="#__codelineno-5-24">24</a></span>
+<span class="normal"><a href="#__codelineno-5-25">25</a></span>
+<span class="normal"><a href="#__codelineno-5-26">26</a></span>
+<span class="normal"><a href="#__codelineno-5-27">27</a></span>
+<span class="normal"><a href="#__codelineno-5-28">28</a></span>
+<span class="normal"><a href="#__codelineno-5-29">29</a></span>
+<span class="normal"><a href="#__codelineno-5-30">30</a></span>
+<span class="normal"><a href="#__codelineno-5-31">31</a></span>
+<span class="normal"><a href="#__codelineno-5-32">32</a></span>
+<span class="normal"><a href="#__codelineno-5-33">33</a></span>
+<span class="normal"><a href="#__codelineno-5-34">34</a></span>
+<span class="normal"><a href="#__codelineno-5-35">35</a></span>
+<span class="normal"><a href="#__codelineno-5-36">36</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="n">ID</span><span class="w">          </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">TITRE</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="n">AUTEUR</span><span class="w">      </span><span class="nb">INTEGER</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">GENRE</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="n">ACHAT</span><span class="w">       </span><span class="nb">DATE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="n">PRIX</span><span class="w">        </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="n">DISPONIBLE</span><span class="w">  </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="p">);</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Les fleurs du mal&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;POèME&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1978-01-01&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;n&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Tintin au Tibet&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;BD&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1990-11-10&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Du côté de chez Swann&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;ROMAN&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1978-12-08&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">220</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;La terre&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;ROMAN&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1990-06-12&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">.</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;n&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Madame Bovary&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;ROMAN&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1988-03-12&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">143</span><span class="p">.</span><span class="mi">33</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Manhattan transfer&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;ROMAN&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1987-08-30&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">352</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Tintin en Amérique&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;BD&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1991-05-15&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Le père Goriot&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Roman&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1991-09-01&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">210</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEUR</span><span class="p">,</span><span class="w"> </span><span class="n">GENRE</span><span class="p">,</span><span class="w"> </span><span class="n">ACHAT</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="p">,</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Poèmes saturniens&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Poème&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1992-09-02&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;o&#39;</span><span class="p">);</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a>
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a><span class="k">COMMIT</span><span class="w"> </span><span class="k">WORK</span><span class="p">;</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a>
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a>
+<a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="cm">/******************************************************************************/</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26"></a><span class="cm">/****                                                     Unieke beperkingen ****/</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27"></a><span class="cm">/******************************************************************************/</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28"></a>
+<a id="__codelineno-5-29" name="__codelineno-5-29"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">UNQ1_LIVRES</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">TITRE</span><span class="p">);</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30"></a>
+<a id="__codelineno-5-31" name="__codelineno-5-31"></a>
+<a id="__codelineno-5-32" name="__codelineno-5-32"></a><span class="cm">/******************************************************************************/</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33"></a><span class="cm">/****                                                           Primaire sleutels ****/</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34"></a><span class="cm">/******************************************************************************/</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35"></a>
+<a id="__codelineno-5-36" name="__codelineno-5-36"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">PK_LIVRES</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">ID</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>We vermelden alleen de wijzigingen:</p>
+<ul>
+  <li>regel 4: het veld [AUTEUR] in de tabel wordt een geheel getal. Dit getal verwijst naar een van de auteurs uit de eerder aangemaakte tabel [AUTEURS].
+  </li>
+  <li>regels 11-19: de namen van de auteurs zijn vervangen door hun auteursnummers.
+  </li>
+  <li>regel 29: de naam van de constraint is gewijzigd. Voorheen heette deze [ UNQ1_BIBLIO ]. Nu heet deze [ UNQ1_LIVRES ]. Deze naam kan willekeurig zijn. Het verdient echter de voorkeur dat de naam een betekenis heeft. Hier is daar geen aandacht aan besteed. De constraints op de verschillende velden en tabellen van een database moeten door middel van verschillende namen van elkaar worden onderscheiden. Ter herinnering: de constraint in regel 29 vereist dat een titel uniek is in de tabel.
+  </li>
+  <li>regel 36: wijziging van de naam van de beperking op de primaire sleutel ID.
+  </li>
+</ul>
+
+<p>Laten we dit script uitvoeren. Als het lukt, krijgen we de volgende nieuwe tabel [LIVRES]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000008500000076777FB9B3.png" width="107" height="94" style="display:inline-block; margin:4px;width:2.819cm;height:2.498cm;" class="odt-zoomable" data-zoom-src="images/100000000000008500000076777FB9B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E5000000ABADDE5D06.png" width="388" height="137" style="display:inline-block; margin:4px;width:10.268cm;height:3.618cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000000ABADDE5D06.png" /></td></tr></table>
+
+<p>Je kunt je afvragen of we hier uiteindelijk wel beter van zijn geworden. De tabel [LIVRES] bevat namelijk auteursnummers in plaats van hun namen. Aangezien er duizenden auteurs zijn, lijkt het lastig om een verband te leggen tussen een boek en de auteur. Gelukkig is de taal SQL er om ons te helpen. Hiermee kunnen we meerdere tabellen tegelijkertijd doorzoeken. Als voorbeeld laten we de query SQL zien, waarmee we de titels van de boeken uit de bibliotheek kunnen ophalen, gekoppeld aan de gegevens van hun auteurs. Laten we de editor SQL (F12) gebruiken om de volgende opdracht SQL uit te voeren:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">LIVRES</span><span class="p">.</span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">nom</span><span class="p">,</span><span class="w"> </span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">prenom</span><span class="p">,</span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">date_naissance</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">LIVRES</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">AUTEURS</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">LIVRES</span><span class="p">.</span><span class="n">AUTEUR</span><span class="o">=</span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">ID</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AUTEURS</span><span class="p">.</span><span class="n">nom</span><span class="w"> </span><span class="k">asc</span>
+</code></pre></div>
+<p>Het is nog te vroeg om deze opdracht SQL uit te leggen. We komen hier binnenkort op terug. Het resultaat van deze aanvraag is als volgt:</p>
+<p><img src="images/1000000000000164000000AA7F9D92F7.png" width="285" height="136" style="width:7.539cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000164000000AA7F9D92F7.png" /></p>
+<p>Elk boek is correct gekoppeld aan de auteur en de bijbehorende informatie.</p>
+<p>Laten we even samenvatten wat we zojuist hebben gedaan:</p>
+<ul>
+  <li>we hebben twee tabellen met verschillende soorten informatie:
+    <ul>
+      <li>de tabel AUTEURS bevat informatie over de auteurs
+      </li>
+      <li>de tabel LIVRES bevat informatie over de boeken die door de bibliotheek zijn aangeschaft
+      </li>
+    </ul>
+  </li>
+  <li>deze tabellen zijn aan elkaar gekoppeld. Een boek heeft altijd een auteur. Het kan er zelfs meerdere hebben. Hier is met dat geval geen rekening gehouden. Het veld [AUTEUR] van de tabel [LIVRES] verwijst naar een rij in de tabel [AUTEURS]. Dit noemen we een <b>relatie</b>.
+  </li>
+</ul>
+
+<p>De relatie die de tabel [LIVRES] met de tabel [AUTEURS] verbindt, is in feite een soort beperking: een rij in de tabel [LIVRES] moet altijd een auteursnummer hebben dat voorkomt in de tabel [AUTEURS]. Als een rij in [LIVRES] een auteursnummer zou hebben dat niet voorkomt in de tabel [AUTEURS], zouden we in een abnormale situatie terechtkomen waarin we de auteur van een boek niet zouden kunnen achterhalen.</p>
+<p>De tabel SGBD kan controleren of aan deze voorwaarde altijd wordt voldaan. Hiervoor voegen we een voorwaarde toe aan de tabel [LIVRES]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000009E000000EA2C064F16.png" width="126" height="187" style="display:inline-block; margin:4px;width:3.339cm;height:4.948cm;" class="odt-zoomable" data-zoom-src="images/100000000000009E000000EA2C064F16.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000AD0000009065CA70B9.png" width="138" height="115" style="display:inline-block; margin:4px;width:3.658cm;height:3.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AD0000009065CA70B9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FE000000EB317A31FD.png" width="203" height="188" style="display:inline-block; margin:4px;width:5.378cm;height:4.969cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FE000000EB317A31FD.png" /></td></tr></table>
+
+<p>De koppeling tussen het veld [AUTEUR] in de tabel [LIVRES] en het veld [ID] in de tabel [AUTEURS] wordt een <strong>vreemde-sleutel</strong>koppeling genoemd. Het veld [AUTEUR] van de tabel [LIVRES] wordt in de bovenstaande wizard „vreemde sleutel” of „foreign key” genoemd. Het definiëren van een vreemde sleutel houdt in dat de waarde van kolom [c1] van tabel [T1] moet voorkomen in kolom [c2] van tabel [T2]. De kolom [c1] wordt de „vreemde sleutel” van de tabel T1 genoemd ten opzichte van de kolom [c2] van de tabel [T2]. De kolom [c2] is vaak de primaire sleutel van de tabel [T2], maar dat is niet verplicht.</p>
+<p>We definiëren de vreemde sleutel [AUTEUR] van de tabel [LIVRES] op het veld [ID] van de tabel [AUTEURS] als volgt:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003F9000000C501ADE2AD.png" width="509" height="99" style="display:inline-block; margin:4px;width:13.455cm;height:2.607cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F9000000C501ADE2AD.png" /></td></tr></table>
+
+<ol>
+  <li>naam van de constraint: vrij
+  </li>
+  <li>kolom „vreemde sleutel”, hier de kolom [AUTEUR] van de tabel [LIVRES]
+  </li>
+  <li>tabel waarnaar de vreemde sleutel verwijst. Hier moet de kolom [AUTEUR] van de tabel [LIVRES] een waarde hebben in de kolom [ID] van de tabel [AUTEURS]. Er wordt dus verwezen naar de tabel [AUTEURS].
+  </li>
+  <li>kolom waarnaar door de vreemde sleutel wordt verwezen. In dit geval de kolom [ID] van de tabel [AUTEURS].
+  </li>
+</ol>
+
+<p>We valideren deze beperking:</p>
+<p><img src="images/10000000000001E900000095302F1B8B.png" width="391" height="119" style="width:10.349cm;height:3.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E900000095302F1B8B.png" /></p>
+<p>Als alles goed gaat, wordt deze geaccepteerd:</p>
+<p><img src="images/10000000000001EE0000010B27B969F6.png" width="395" height="213" style="width:10.458cm;height:5.648cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EE0000010B27B969F6.png" /></p>
+<p>Wat is het gevolg van deze nieuwe vreemde-sleutelbeperking? Laten we met de editor SQL (F12) proberen een rij in te voegen in de tabel LIVRES met een niet-bestaand auteursnummer:</p>
+<p><img src="images/10000000000001E2000000C16CA79B35.png" width="385" height="155" style="width:10.199cm;height:4.089cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001E2000000C16CA79B35.png" /></p>
+<p>De bovenstaande bewerking [INSERT] probeerde een boek in te voegen met een niet-bestaand auteursnummer (100). De uitvoering van de query is mislukt. Het bijbehorende foutbericht geeft aan dat er een schending is geweest van de vreemde-sleutelbeperking &quot;FK_LIVRES_AUTEURS&quot;. Dit is de beperking die we zojuist hebben gedefinieerd.</p>
+<h2 id="52-join-bewerkingen-tussen-twee-tabellen">5.2. <span style="color: #4f81bd">Join-bewerkingen tussen twee tabellen</span></h2>
+<p>Laten we, nog steeds in de database [DBBIBLIO] (of een andere database, dat maakt niet uit), twee testtabellen aanmaken met de namen TA en TB, die als volgt zijn gedefinieerd:</p>
+<p><strong>Tabel TA</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012E00000034EE43AFB1.png" width="241" height="42" style="display:inline-block; margin:4px;width:6.389cm;height:1.099cm;" class="odt-zoomable" data-zoom-src="images/100000000000012E00000034EE43AFB1.png" /><div style="margin:0 0 0.5em 0">- ID: primaire sleutel van de tabel TA</div><div style="margin:0 0 0.5em 0">- DATA: willekeurige gegevens</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000005600000046ADC07D03.png" width="69" height="56" style="display:inline-block; margin:4px;width:1.819cm;height:1.478cm;" class="odt-zoomable" data-zoom-src="images/100000000000005600000046ADC07D03.png" /></td></tr></table>
+
+<p><strong>Tabel TB</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014000000045D0BD93DD.png" width="256" height="55" style="display:inline-block; margin:4px;width:6.768cm;height:1.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000014000000045D0BD93DD.png" /><div style="margin:0 0 0.5em 0">- ID: primaire sleutel van de tabel TB</div><div style="margin:0 0 0.5em 0">- IDTA: vreemde sleutel van de tabel TB die verwijst naar de kolom ID van de tabel TA. Een waarde uit de kolom IDTA van de tabel TA moet dus voorkomen in de kolom ID van de tabel TA</div><div style="margin:0 0 0.5em 0">- VALEUR: willekeurige gegevens</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000A000000045234CFE2D.png" width="128" height="55" style="display:inline-block; margin:4px;width:3.388cm;height:1.459cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A000000045234CFE2D.png" /></td></tr></table>
+
+<p>In de editor SQL (F12) gaan we SQL-opdrachten uitvoeren die tegelijkertijd gebruikmaken van de twee tabellen TA en TB.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">TA</span><span class="p">,</span><span class="w">  </span><span class="n">TB</span>
+</code></pre></div>
+<p><img src="images/10000000000000F2000000ADA94486D3.png" width="193" height="138" style="width:5.119cm;height:3.658cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F2000000ADA94486D3.png" /></p>
+<p>De opdracht SQL maakt, na het trefwoord FROM, gebruik van de twee tabellen TA en TB. De bewerking FROM TA, TB zorgt ervoor dat er tijdelijk een nieuwe tabel wordt aangemaakt waarin elke rij van de tabel TA wordt gekoppeld aan elke rij van de tabel TB. Als de tabel TA dus NA rijen heeft en de tabel TB NB rijen heeft, zal de resulterende tabel NA × NB rijen bevatten. Dit is te zien op de bovenstaande schermafbeelding. Bovendien bevat elke rij de kolommen van beide tabellen. De kolommen <em>coli</em> die in de volgorde [SELECT col1, col2, ... FROM ...] zijn opgegeven, geven aan welke kolommen moeten worden behouden. Hier geeft het sleutelwoord * aan dat alle kolommen van de resulterende tabel worden opgevraagd. Soms wordt gezegd dat de resulterende tabel van de vorige opdracht SQL het <strong>cartesiaanse product</strong> is van de tabellen TA en TB.</p>
+<p>Hierboven is elke rij van de tabel TA gekoppeld aan elke rij van de tabel TB. Over het algemeen wil men aan een rij van TA de rijen van TB koppelen die <strong>een relatie</strong> met deze rij hebben. Deze relatie neemt vaak de vorm aan van een vreemde-sleutelbeperking. Dat is hier het geval. Aan een rij in de tabel TA kunnen de rijen uit de tabel TB worden gekoppeld die voldoen aan de relatie TB.IDTA=TA.ID. Er zijn verschillende manieren om dit op te vragen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TA</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span>
+</code></pre></div>
+<p>De vorige opdracht SQL is vergelijkbaar met de vorige, maar met twee verschillen:</p>
+<ul>
+  <li>de resultaatregels van het cartesiaanse product TA x TB worden gefilterd door een clausule WHERE die  aan een regel uit de tabel TA, alleen de rijen uit de tabel TB die voldoen aan de relatie TB.IDTA=TA.ID
+  </li>
+  <li>worden alleen bepaalde kolommen opgevraagd met de syntaxis [T.col], waarbij T de naam van een tabel is en col de naam van een kolom in die tabel. Deze syntaxis maakt het mogelijk om de ambiguïteit weg te nemen die zou kunnen ontstaan als twee tabellen kolommen met dezelfde naam zouden hebben. Wanneer deze onduidelijkheid niet bestaat, kan de syntaxis [col] worden gebruikt zonder de tabel van deze kolom te specificeren.
+  </li>
+</ul>
+
+<p>Het resultaat is als volgt:</p>
+<p><img src="images/10000000000000CA000000467C36DE6B.png" width="162" height="56" style="width:4.277cm;height:1.478cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000CA000000467C36DE6B.png" /></p>
+<p>Hetzelfde resultaat kan worden verkregen met de volgende opdracht SQL:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TA</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="n">TB</span><span class="p">.</span><span class="n">idta</span>
+</code></pre></div>
+<p>De term [inner join] is de oorsprong van de naam „interne join” die aan dit soort bewerkingen tussen twee tabellen wordt gegeven. We zullen zien dat er ook een „externe join” bestaat. Bij een interne join heeft de volgorde van de tabellen in de query geen invloed op het resultaat: <strong>FROM TA inner join TB</strong> is gelijk aan <strong>FROM TB inner join TA</strong>.</p>
+<p>De voorgaande opdracht SQL neemt in de resultatentabel alleen de rijen van de tabel TA op waarnaar door ten minste één rij van de tabel TB wordt verwezen. De rij TA [3, data3] verschijnt dus niet in het resultaat, omdat er geen rij in TB naar verwijst. Het kan zijn dat men alle rijen van TA wil, ongeacht of ze al dan niet worden gerefereerd door een rij uit TB. In dat geval gebruikt men een <strong>externe join</strong> tussen de twee tabellen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TA</span><span class="w"> </span><span class="k">left</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span>
+</code></pre></div>
+<p><img src="images/10000000000000CA0000005831DE623C.png" width="162" height="70" style="width:4.277cm;height:1.857cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000CA0000005831DE623C.png" /></p>
+<p>We hebben hier te maken met een linkse externe join (<strong>„left outer</strong> join”). Om de term „FROM TA left outer join TB” te begrijpen, moet je je een join voorstellen met de tabel TA aan de linkerkant en de tabel TB aan de rechterkant. Alle rijen uit de linkertabel komen terecht in het resultaat van een linkse externe join, zelfs die waarbij de join-relatie niet wordt gecontroleerd. Deze join-relatie is niet noodzakelijkerwijs een vreemde-sleutelbeperking, hoewel dit wel het meest voorkomende geval is.</p>
+<p>In de volgende volgorde:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="k">data</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">valeur</span><span class="p">,</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">TB</span><span class="w"> </span><span class="k">left</span><span class="w"> </span><span class="k">outer</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">TA</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">TA</span><span class="p">.</span><span class="n">ID</span><span class="o">=</span><span class="w"> </span><span class="n">TB</span><span class="p">.</span><span class="n">IDTA</span>
+</code></pre></div>
+<p>is de tabel TB de „linkerzijde“ in de externe join. Alle rijen van TB komen dus voor in het resultaat:</p>
+<p><img src="images/10000000000000C9000000461F95A28D.png" width="161" height="56" style="width:4.247cm;height:1.478cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C9000000461F95A28D.png" /></p>
+<p>In tegenstelling tot de interne join is de volgorde van de tabellen hier dus wel van belang. Er bestaan ook rechtse externe joins:</p>
+<ul>
+  <li>FROM TA left outer join TB is gelijk aan FROM TB right outer join TA: de tabel TA staat aan de linkerkant
+  </li>
+  <li>FROM TB left outer join TA is gelijk aan FROM TA right outer join TB: de tabel TB staat aan de linkerkant
+  </li>
+</ul>
+
+<p>Nu we de basisprincipes van het gelijktijdig verwerken van meerdere tabellen kennen, kunnen we ingaan op complexere zoekbewerkingen in databases.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 Ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

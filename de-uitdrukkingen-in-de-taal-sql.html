@@ -1,0 +1,1269 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-sql-firebird-janv-2006/de-uitdrukkingen-in-de-taal-sql.html">
+      
+      
+        <link rel="prev" href="inleiding-tot-de-taal-sql.html">
+      
+      
+        <link rel="next" href="relaties-tussen-tabellen.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>4. De uitdrukkingen in de taal SQL - Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-de-uitdrukkingen-in-de-taal-sql" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" class="md-header__button md-logo" aria-label="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. De uitdrukkingen in de taal SQL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" class="md-nav__button md-logo" aria-label="Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot de SQL-taal met het Firebird-databasemanagementsysteem
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="firebird-handleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Firebird-handleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding-tot-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Inleiding tot de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. De uitdrukkingen in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="de-uitdrukkingen-in-de-taal-sql.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. De uitdrukkingen in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-uitdrukkingen-met-een-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Uitdrukkingen met een operator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2. Uitdrukkingen met een operator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#421-uitdrukkingen-met-numerieke-operanden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1. Uitdrukkingen met numerieke operanden
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2.1. Uitdrukkingen met numerieke operanden">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4211-lijst-met-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1.1. Lijst met operatoren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4212-relationele-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1.2. Relationele operatoren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4213-rekenkundige-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.1.3. Rekenkundige operatoren
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#422-uitdrukkingen-met-operanden-van-het-type-teken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2. Uitdrukkingen met operanden van het type teken
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2.2. Uitdrukkingen met operanden van het type teken">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4221-lijst-met-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2.1. Lijst met operatoren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4222-relationele-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2.2. Relationele operatoren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4223-vergelijking-van-twee-tekenreeksen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2.3. Vergelijking van twee tekenreeksen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4224-de-operator-like" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2.4. De operator LIKE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4225-de-aaneenschakeloperator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.2.5. De aaneenschakeloperator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#423-uitdrukkingen-met-operanden-van-het-type-datum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.3. Uitdrukkingen met operanden van het type datum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#424-uitdrukkingen-met-booleaanse-operanden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.4. Uitdrukkingen met booleaanse operanden
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-de-vooraf-gedefinieerde-functies-van-firebird" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. De vooraf gedefinieerde functies van Firebird
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3. De vooraf gedefinieerde functies van Firebird">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#431-functies-met-numerieke-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1. Functies met numerieke parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#432-functies-met-parameters-van-het-type-tekenreeks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.2. Functies met parameters van het type tekenreeks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="relaties-tussen-tabellen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Relaties tussen tabellen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verdieping-in-de-taal-sql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Verdieping in de taal SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="beheer-van-gelijktijdige-toegang-tot-gegevens.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Beheer van gelijktijdige toegang tot gegevens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-stuurprogramma-odbc-voor-firebird-installeren-en-gebruiken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Een stuurprogramma ODBC voor [Firebird] installeren en gebruiken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4-de-uitdrukkingen-in-de-taal-sql">4. <span style="color: #365f91">De uitdrukkingen in de taal SQL</span></h1>
+<h2 id="41-introduction">4.1. <span style="color: #4f81bd">Introduction</span></h2>
+<p>In de meeste commando&#x27;s SQL is het mogelijk om een uitdrukking te gebruiken. Laten we bijvoorbeeld het commando SELECT nemen:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>SELECT </b><i>expr1, expr2, </i>... <b>uit </b><i>table</i></div><div style="margin:0 0 0.5em 0"><b>WHERE </b><i>expression</i></div></td></tr></table>
+
+<p>SELECT selecteert de rijen waarvoor <em>expression</em> waar is en geeft voor elk daarvan de waarden van <em>expri</em> weer.</p>
+<p><strong>Voorbeelden</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">prix</span><span class="o">*</span><span class="mi">1</span><span class="p">.</span><span class="mi">186</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="mi">150</span>
+</code></pre></div>
+<p>In deze paragraaf willen we het begrip ‘uitdrukking’ toelichten. Een elementaire uitdrukking is van het type: </p>
+<p><strong>operand1</strong> <em>opérateur</em> <strong>operand2</strong></p>
+<p>of</p>
+<p><strong>functie</strong>(<em>parameters</em>)</p>
+<p><strong>Voorbeeld</strong></p>
+<p>In de uitdrukking   <em>is GENRE gelijk aan &#x27;ROMAN&#x27;</em> </p>
+<ul>
+  <li>GENRE    is operand 1
+  </li>
+  <li>&#x27;ROMAN&#x27; is operand 2
+  </li>
+  <li>= is de operator
+  </li>
+</ul>
+
+<p>In de uitdrukking <em>upper(genre)</em> </p>
+<ul>
+  <li>is <b>&#x27;upper&#x27; </b>een functie
+  </li>
+  <li>&#x27;type&#x27; is een parameter van deze functie.
+  </li>
+</ul>
+
+<p>We behandelen eerst uitdrukkingen met operatoren, daarna zullen we de functies presenteren die beschikbaar zijn in Firebird. </p>
+<h2 id="42-uitdrukkingen-met-een-operator">4.2. <span style="color: #4f81bd">Uitdrukkingen met een operator</span></h2>
+<p>We zullen uitdrukkingen met operatoren indelen op basis van het type van hun operanden:</p>
+<ul>
+  <li>numeriek
+  </li>
+  <li>tekenreeks
+  </li>
+  <li>datum
+  </li>
+  <li>booleaanse of logische
+  </li>
+</ul>
+
+<h3 id="421-uitdrukkingen-met-numerieke-operanden">4.2.1. <span style="color: #4f81bd">Uitdrukkingen met numerieke operanden</span></h3>
+<h4 id="4211-lijst-met-operatoren">4.2.1.1. <span style="color: #4f81bd">Lijst met operatoren</span></h4>
+<p>Stel dat <em>nombre1</em>, <em>nombre2</em> en <em>nombre3</em> getallen zijn. De volgende operatoren kunnen worden gebruikt:</p>
+<p>Relationele operatoren</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>nombre1 &gt; nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 is groter dan getal2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>nombre1 &gt;= nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 is groter dan of gelijk aan getal2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nombre1 &lt; nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 is kleiner dan getal2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>nombre1 &lt;= nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 is kleiner dan of gelijk aan getal2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>nombre1 = nombre2 
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 is gelijk aan getal2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>nombre1 != nombre2 
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 is niet gelijk aan getal2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nombre1 &lt;&gt; nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: idem</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nombre1 BETWEEN nombre2 AND nombre3
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 ligt binnen het interval [nombre2,nombre3]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>nombre1 IN (liste de nombres)
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 behoort tot de lijst met getallen</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nombre1 IS NULL
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 heeft geen waarde</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>nombre1 IS NOT NULL
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: getal1 heeft een waarde</div></td></tr></table>
+
+<p><strong>Rekenkundige operatoren</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>nombre1 + nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: optelling</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>nombre1 - nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: aftrekken</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>nombre1 * nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: vermenigvuldiging</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>nombre1 / nombre2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: deling</div></td></tr></table>
+
+<h4 id="4212-relationele-operatoren">4.2.1.2. <span style="color: #4f81bd">Relationele operatoren</span></h4>
+<p>Een relationele uitdrukking drukt een relatie uit die waar of onwaar is. Het resultaat van zo&#x27;n uitdrukking is dus een booleaanse waarde of logische waarde.</p>
+<p><strong>Voorbeelden</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="mi">150</span>
+</code></pre></div>
+<p><img src="images/1000000000000088000000340447F341.png" width="109" height="42" style="width:2.879cm;height:1.099cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000088000000340447F341.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="mi">150</span>
+</code></pre></div>
+<p><img src="images/10000000000000A700000089774425EA.png" width="133" height="110" style="width:3.528cm;height:2.898cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000A700000089774425EA.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="mi">210</span><span class="p">)</span>
+</code></pre></div>
+<p><img src="images/1000000000000092000000362EBD5C84.png" width="117" height="43" style="width:3.089cm;height:1.138cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000092000000362EBD5C84.png" /></p>
+<h4 id="4213-rekenkundige-operatoren">4.2.1.3. <span style="color: #4f81bd">Rekenkundige operatoren</span></h4>
+<p>We zijn bekend met rekenuitdrukkingen. Deze geven een berekening weer die moet worden uitgevoerd met numerieke gegevens. We zijn dergelijke uitdrukkingen al tegengekomen: we gaan ervan uit dat de prijs die is opgeslagen in de records van het bestand BIBLIO een prijs exclusief btw is. We willen elk effect weergeven met zijn prijs TTC bij een tarief van TVA van 18,6%:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">TITRE</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="o">*</span><span class="mi">1</span><span class="p">.</span><span class="mi">186</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">BIBLIO</span>
+</code></pre></div>
+<p>Als de prijzen met 3% moeten stijgen, luidt de opdracht</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">BIBLIO</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">PRIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRIX</span><span class="o">*</span><span class="mi">1</span><span class="p">.</span><span class="mi">03</span>
+</code></pre></div>
+<p>In een uitdrukking kunnen meerdere rekenoperatoren voorkomen, samen met functies en haakjes. Deze elementen worden volgens verschillende prioriteiten verwerkt:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>fonctions
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;---- hogere prioriteit</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>()
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>* et /
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>+ et -
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;---- lagere prioriteit</div></td></tr></table>
+
+<p>Wanneer er twee operatoren met dezelfde prioriteit in de uitdrukking voorkomen, wordt degene die het meest links in de uitdrukking staat als eerste geëvalueerd.</p>
+<p><strong>Voorbeelden</strong></p>
+<p>De uitdrukking PRIX*TAUX+TAXES wordt als volgt berekend: (PRIX*TAUX)+TAXES. De vermenigvuldigingsoperator wordt namelijk als eerste toegepast. De uitdrukking PRIX*TAUX/100 wordt berekend als (PRIX*TAUX)/100.</p>
+<h3 id="422-uitdrukkingen-met-operanden-van-het-type-teken">4.2.2. <span style="color: #4f81bd">Uitdrukkingen met operanden van het type teken</span></h3>
+<h4 id="4221-lijst-met-operatoren">4.2.2.1. <span style="color: #4f81bd">Lijst met operatoren</span></h4>
+<p>De volgende operatoren kunnen worden gebruikt:</p>
+<p>Stel dat we <em>keten1, keten2, keten3 en het patroon</em> van de tekenreeksen hebben</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>chaine1 &gt; chaine2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 is langer dan string2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>chaine1 &gt;= chaine2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 is groter dan of gelijk aan string2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>chaine1 &lt; chaine2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 is kleiner dan string2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>chaine1 &lt;= chaine2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 is kleiner dan of gelijk aan string2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>chaine1 = chaine2 
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 is gelijk aan string2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>chaine1 != chaine2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 is niet gelijk aan string2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>chaine1 &lt;&gt; chaine2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: idem</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>chaine1 BETWEEN chaine2 AND chaine3
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 ligt binnen het interval [chaine2,chaine3]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>chaine1 IN liste de chaines
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: reeks1 behoort tot de reeksenlijst</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>chaine1 IS NULL
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 heeft geen waarde</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>chaine1 IS NOT NULL
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 heeft een waarde</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>chaine1 LIKE modèle
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: string1 komt overeen met sjabloon</div></td></tr></table>
+
+<p>Aaneenschakelingsoperator</p>
+<p><em>string1 || string2</em>    : <em>chaine2</em> samengevoegd met <em>chaine1</em></p>
+<h4 id="4222-relationele-operatoren">4.2.2.2. <span style="color: #4f81bd">Relationele operatoren</span></h4>
+<p>Wat betekent het om tekenreeksen te vergelijken met operatoren zoals &lt;, &lt;=, enz.?</p>
+<p>Elk teken wordt gecodeerd als een geheel getal. Bij het vergelijken van twee tekens worden hun geheelgetalcodes met elkaar vergeleken. De gebruikte codering volgt de natuurlijke volgorde van het woordenboek:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>blanc&lt;..&lt; 0 &lt; 1 &lt; ...&lt; 9 &lt; ...&lt; A &lt; B &lt;... &lt; Z &lt; ... &lt; a &lt; b &lt; ... &lt; z
+</code></pre></div>
+<p>Cijfers komen vóór letters, en hoofdletters vóór kleine letters.</p>
+<h4 id="4223-vergelijking-van-twee-tekenreeksen">4.2.2.3. <span style="color: #4f81bd">Vergelijking van twee tekenreeksen</span></h4>
+<p>Stel de vergelijking &#x27;CHAT&#x27; &lt; &#x27;CHIEN&#x27;. Is deze waar of onwaar? Om deze vergelijking uit te voeren, vergelijkt het systeem de twee tekenreeksen teken voor teken op basis van hun gehele getalcodes. Zodra er twee verschillende tekens worden gevonden, wordt de tekenreeks met het kleinste van de twee als kleiner beschouwd dan de andere tekenreeks. In ons voorbeeld wordt &#x27;CHAT&#x27; vergeleken met &#x27;CHIEN&#x27;. We krijgen de volgende opeenvolgende resultaten:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>     &#39;CHAT    &#39; &#39;CHIEN&#39;
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>----------------------------
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>    &#39;C&#39;    =    &#39;C&#39;
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>    &#39;H&#39;    =    &#39;H&#39;
+<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>     &#39;A    &#39;     &lt; &#39;I&#39;
+</code></pre></div>
+<p>Na deze laatste vergelijking wordt de tekenreeks &#x27;CHAT&#x27; kleiner verklaard dan de tekenreeks &#x27;CHIEN&#x27;. De relatie <em>&#x27;CHAT&#x27; &lt; &#x27;CHIEN&#x27;</em> is dus waar. </p>
+<p>Laten we nu ‘CHAT’ en ‘chat’ vergelijken.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>     &#39;CHAT    &#39; &#39;chat&#39;
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>--------------------------
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>     &#39;C    &#39;     &lt; &#39;c&#39;
+</code></pre></div>
+<p>Na deze vergelijking wordt de relatie &#x27;CHAT&#x27; &lt; &#x27;chat&#x27; als waar aangemerkt.</p>
+<p><strong>Voorbeelden</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+</code></pre></div>
+<p><img src="images/100000000000007A000000AAD562DF38.png" width="97" height="136" style="width:2.579cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000007A000000AAD562DF38.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="k">upper</span><span class="p">(</span><span class="n">titre</span><span class="p">)</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="s1">&#39;L&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="s1">&#39;M&#39;</span>
+</code></pre></div>
+<p><img src="images/100000000000007800000046F9D8BDAF.png" width="96" height="56" style="width:2.538cm;height:1.478cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000007800000046F9D8BDAF.png" /></p>
+<h4 id="4224-de-operator-like">4.2.2.4. <span style="color: #4f81bd"><strong>De operator LIKE</strong></span></h4>
+<p>De operator LIKE wordt als volgt gebruikt: <em>chaîne</em> <strong>LIKE</strong> <em>modèle</em></p>
+<p>De relatie is waar als <em>chaîne</em> overeenkomt met <em>modèle</em>. Dit is een tekenreeks die twee jokertekens kan bevatten:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>%
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">die elke reeks tekens aanduidt</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>_
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">die staat voor 1 willekeurig teken</div></td></tr></table>
+
+<p><strong>Voorbeelden</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+</code></pre></div>
+<p><img src="images/100000000000007A000000AAD562DF38.png" width="97" height="136" style="width:2.579cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000007A000000AAD562DF38.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">&#39;M%&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img src="images/100000000000006600000035B50B937F.png" width="82" height="42" style="width:2.159cm;height:1.118cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000006600000035B50B937F.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">&#39;L_ %&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img src="images/100000000000005A00000037EB0C4057.png" width="72" height="44" style="width:1.909cm;height:1.159cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000005A00000037EB0C4057.png" /></p>
+<h4 id="4225-de-aaneenschakeloperator">4.2.2.5. <span style="color: #4f81bd">De aaneenschakeloperator</span></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="k">SQL</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="s1">&#39;[&#39;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">titre</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">&#39;]&#39;</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="k">upper</span><span class="p">(</span><span class="n">titre</span><span class="p">)</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;L_ %&#39;</span>
+</code></pre></div>
+<p><img src="images/1000000000000072000000334D87104D.png" width="91" height="41" style="width:2.408cm;height:1.078cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000072000000334D87104D.png" /></p>
+<h3 id="423-uitdrukkingen-met-operanden-van-het-type-datum">4.2.3. <span style="color: #4f81bd">Uitdrukkingen met operanden van het type datum</span></h3>
+<p>Stel dat <em>date1, date2 en date3</em> datums zijn. De volgende operatoren kunnen worden gebruikt:</p>
+<p><strong>Relationele operatoren</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>date1 &lt; date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 eerder is dan datum2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>date1 &lt;= date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 eerder is dan of gelijk is aan datum2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>date1 &gt; date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 later is dan datum2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>date1 &gt;= date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 later is dan of gelijk is aan datum2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>date1 = date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 en datum2 gelijk zijn</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>date1 &lt;&gt; date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 en datum2 verschillend zijn.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>date1 != date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">idem</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>date1 BETWEEN date2 AND date3
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 tussen datum2 en datum3 ligt</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>date1 IN (liste de dates)
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 in de lijst met datums voorkomt</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>date1 IS NULL
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 geen waarde heeft</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>date1 IS NOT NULL
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als datum1 een waarde heeft</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>date1 LIKE modèle
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als date1 overeenkomt met het sjabloon</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>ALL,ANY,EXISTS
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><strong>Rekenkundige operatoren</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>date1 - date2
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: aantal dagen tussen datum1 en datum2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>date1 - nombre
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: datum2 zodanig dat datum1 - datum2 = getal</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a>date1 + nombre
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">: datum2 zodanig dat datum2 - datum1 = getal</div></td></tr></table>
+
+<p><strong>Voorbeelden</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">achat</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+</code></pre></div>
+<p><img src="images/1000000000000041000000ABDCCBC35A.png" width="52" height="137" style="width:1.378cm;height:3.618cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000041000000ABDCCBC35A.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="k">select</span><span class="w"> </span><span class="n">achat</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-66-2" name="__codelineno-66-2" href="#__codelineno-66-2"></a><span class="w">   </span><span class="k">where</span><span class="w"> </span><span class="n">achat</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="s1">&#39;01.01.1988&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="s1">&#39;31.12.1988&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img src="images/100000000000006000000022FC599FB9.png" width="96" height="34" style="width:2.538cm;height:0.898cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000006000000022FC599FB9.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">achat</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-67-2" name="__codelineno-67-2" href="#__codelineno-67-2"></a><span class="k">where</span><span class="w"> </span><span class="k">cast</span><span class="p">(</span><span class="n">achat</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">char</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">&#39;1988&#39;</span>
+</code></pre></div>
+<p><img src="images/1000000000000097000000273B1A2937.png" width="151" height="39" style="width:3.993cm;height:1.03cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000097000000273B1A2937.png" /></p>
+<p>Hoe oud zijn de boeken in de bibliotheek?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="k">cast</span><span class="p">(</span><span class="s1">&#39;now&#39;</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">date</span><span class="p">)</span><span class="o">-</span><span class="n">achat</span><span class="w"> </span><span class="ss">&quot;age(jours)&quot;</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+</code></pre></div>
+<p><img src="images/10000000000000B8000000AB71AF4F61.png" width="147" height="137" style="width:3.888cm;height:3.618cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000B8000000AB71AF4F61.png" /></p>
+<h3 id="424-uitdrukkingen-met-booleaanse-operanden">4.2.4. <span style="color: #4f81bd">Uitdrukkingen met booleaanse operanden</span></h3>
+<p>Ter herinnering: een booleaanse of logische waarde kan twee waarden aannemen: waar of onwaar. De logische operand is vaak het resultaat van een relationele uitdrukking.</p>
+<p>Stel dat <em>booléen1</em> en <em>booléen2</em> twee booleaanse waarden zijn. Er zijn drie mogelijke operatoren, in volgorde van prioriteit:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic">booléen1</span> <span style="font-weight:bold">AND</span> <span style="font-style:italic">booléen2</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als zowel <i>booléen1 </i>als <i>booléen2 </i>waar zijn.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic">booléen1</span> <span style="font-weight:bold">OR</span> <span style="font-style:italic">booléen2</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is waar als <i>booléen1 </i>of <i>booléen2 </i>waar is.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">NOT</span> <span style="font-style:italic">booléen1</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">heeft als waarde het omgekeerde van de waarde van <i>booléen1</i>.</div></td></tr></table>
+
+<p><strong>Voorbeelden</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">genre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span><span class="w"> </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">desc</span>
+</code></pre></div>
+<p><img src="images/10000000000000DE000000AA98BAEE8A.png" width="178" height="136" style="width:4.699cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000DE000000AA98BAEE8A.png" /></p>
+<p>We zoeken naar boeken tussen twee prijzen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">genre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a><span class="w">     </span><span class="k">where</span><span class="w"> </span><span class="n">prix</span><span class="o">&gt;=</span><span class="mi">130</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="o">&lt;=</span><span class="mi">170</span>
+</code></pre></div>
+<p><img src="images/10000000000000BB00000025D046B587.png" width="187" height="37" style="width:4.946cm;height:0.977cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000BB00000025D046B587.png" /></p>
+<p>Omgekeerd zoeken:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">genre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-71-2" name="__codelineno-71-2" href="#__codelineno-71-2"></a><span class="w">     </span><span class="k">where</span><span class="w"> </span><span class="n">prix</span><span class="o">&lt;</span><span class="mi">130</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="o">&gt;</span><span class="mi">170</span>
+<a id="__codelineno-71-3" name="__codelineno-71-3" href="#__codelineno-71-3"></a><span class="w">     </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">asc</span>
+</code></pre></div>
+<p><img src="images/10000000000000DE0000009911033726.png" width="178" height="122" style="width:4.699cm;height:3.239cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000DE0000009911033726.png" /></p>
+<p>Let op de volgorde van de operatoren!</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">genre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a><span class="w">  </span><span class="k">where</span><span class="w"> </span><span class="n">genre</span><span class="o">=</span><span class="s1">&#39;ROMAN&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">prix</span><span class="o">&gt;</span><span class="mi">200</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">prix</span><span class="o">&lt;</span><span class="mi">100</span>
+<a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a><span class="w">  </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">asc</span>
+</code></pre></div>
+<p><img src="images/10000000000000E10000006817271824.png" width="180" height="83" style="width:4.759cm;height:2.198cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E10000006817271824.png" /></p>
+<p>We gebruiken haakjes om de prioriteit van de operatoren te bepalen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="n">genre</span><span class="p">,</span><span class="n">prix</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">biblio</span>
+<a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a><span class="w">  </span><span class="k">where</span><span class="w"> </span><span class="n">genre</span><span class="o">=</span><span class="s1">&#39;ROMAN&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="p">(</span><span class="n">prix</span><span class="o">&gt;</span><span class="mi">200</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">prix</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-73-3" name="__codelineno-73-3" href="#__codelineno-73-3"></a><span class="w">  </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="k">asc</span>
+</code></pre></div>
+<p><img src="images/10000000000000DF0000004659081CB8.png" width="178" height="56" style="width:4.718cm;height:1.478cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000DF0000004659081CB8.png" /></p>
+<h2 id="43-de-vooraf-gedefinieerde-functies-van-firebird">4.3. <span style="color: #4f81bd">De vooraf gedefinieerde functies van Firebird</span></h2>
+<p>Firebird beschikt over vooraf gedefinieerde functies. Deze zijn niet direct bruikbaar in de opdrachten SQL. Eerst moet het script SQL <strong>&lt;firebird&gt;\UDF\ib_udf.sql</strong> worden uitgevoerd, waarbij &lt;firebird&gt; verwijst naar de installatiemap van Firebird:</p>
+<p><img src="images/10000000000000E4000000833335D76D.png" width="182" height="105" style="width:4.828cm;height:2.768cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E4000000833335D76D.png" /></p>
+<p>Met IBExpert gaan we als volgt te werk:</p>
+<ul>
+  <li>we gebruiken het hulpprogramma [Script Excecutive] dat is verkregen via de optie [Tools/ Script Executive]:
+  </li>
+</ul>
+
+<p><img src="images/10000000000000F0000000AA275DBAED.png" width="192" height="136" style="width:5.078cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F0000000AA275DBAED.png" /></p>
+<ul>
+  <li>zodra de tool beschikbaar is, laden we het script &lt;firebird&gt;\UDF\ib_udf.sql:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001CC0000005F3722CDD5.png" width="368" height="76" style="width:9.738cm;height:2.009cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001CC0000005F3722CDD5.png" /></p>
+<ul>
+  <li>Vervolgens voeren we het script uit:
+  </li>
+</ul>
+
+<p><img src="images/1000000000000232000000D8F6B5C758.png" width="337" height="130" style="width:8.918cm;height:3.429cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000232000000D8F6B5C758.png" /></p>
+<p>Zodra dit is gebeurd, zijn de vooraf gedefinieerde functies van Firebird beschikbaar voor de database waarmee men was verbonden toen het script werd uitgevoerd. Om dit te zien, hoeft men alleen maar naar de database-verkenner te gaan en op het knooppunt [UDF] te klikken van de database waarin de functies zijn geïmporteerd:</p>
+<p><img src="images/100000000000009B0000011312E88160.png" width="124" height="220" style="width:3.279cm;height:5.819cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000009B0000011312E88160.png" /></p>
+<p>Hierboven ziet u de functies die beschikbaar zijn in de database. Om ze te testen, is het handig om een tabel met één rij te hebben. Laten we deze TEST noemen:</p>
+<p><img src="images/100000000000008A0000005622B803A9.png" width="110" height="69" style="width:2.917cm;height:1.819cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000008A0000005622B803A9.png" /></p>
+<p>en definiëren we deze als volgt (rechtsklikken op Tables / New Table):</p>
+<p>Laten we één rij in deze tabel plaatsen:</p>
+<p><img src="images/100000000000020700000074B5AF90E7.png" width="415" height="93" style="width:10.989cm;height:2.455cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000020700000074B5AF90E7.png" /></p>
+<p><img src="images/1000000000000179000000786AD08B5F.png" width="302" height="96" style="width:7.978cm;height:2.538cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000179000000786AD08B5F.png" /></p>
+<p>Laten we nu naar de editor SQL (F12) gaan en de volgende opdracht SQL uitvoeren:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="k">SQL</span><span class="o">&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">test</span>
+</code></pre></div>
+<p>die gebruikmaakt van de vooraf gedefinieerde functie cos (cosinus). Het bovenstaande commando berekent <em>cos(0)</em> voor elke rij van de tabel TEST, dus in feite voor slechts één rij. Er wordt dus gewoon de waarde van <em>cos(0)</em> weergegeven<em>:</em></p>
+<p><img src="images/10000000000000390000002315445C4E.png" width="57" height="35" style="width:1.506cm;height:0.924cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000390000002315445C4E.png" /></p>
+<p>De functies UDF (User Defined Function) zijn functies die de gebruiker zelf kan aanmaken; op het internet zijn dan ook bibliotheken met UDF-functies te vinden. We beschrijven hier slechts enkele van de functies die beschikbaar zijn in de downloadbare versie van Firebird (2005). We classificeren ze op basis van het overheersende type van hun parameters of op basis van hun rol:</p>
+<ul>
+  <li>functies met numerieke parameters
+  </li>
+  <li>functies met parameters van het type tekenreeks
+  </li>
+</ul>
+
+<h3 id="431-functies-met-numerieke-parameters">4.3.1. <span style="color: #4f81bd"><strong>Functies met numerieke parameters</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">abs</span><span style="font-style:italic">(nombre)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">absolute waarde van een getal</div><div style="margin:0 0 0.5em 0">abs(-15)=15</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">ceil</span><span style="font-style:italic">(nombre)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">kleinste gehele getal groter dan of gelijk aan <i>nombre</i></div><div style="margin:0 0 0.5em 0">ceil(15,7) = 16</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">floor</span><span style="font-style:italic">(nombre)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">grootste geheel getal kleiner dan of gelijk aan <i>nombre</i></div><div style="margin:0 0 0.5em 0">floor(14,3)=14</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;font-style:italic">div</span><span style="font-style:italic">(nombre1,nombre2)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">quotiënt van de gehele deling (het quotiënt is een geheel getal) van <i>nombre1 </i>door <i>nombre2</i></div><div style="margin:0 0 0.5em 0">div(7,3)=2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">mod</span><span style="font-style:italic">(nombre1,nombre2)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">rest van de gehele deling (het quotiënt is een geheel getal) van <i>nombre1 </i>door <i>nombre2</i></div><div style="margin:0 0 0.5em 0">mod(7,3)=1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">sign</span><span style="font-style:italic">(nombre)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">-1 als <i>nombre </i>&lt; 0</div><div style="margin:0 0 0.5em 0">0 als nombre = 0</div><div style="margin:0 0 0.5em 0">+1 als <i>nombre </i>&gt; 0</div><div style="margin:0 0 0.5em 0">sign(-6) = -1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">sqrt</span><span style="font-style:italic">(nombre)</span></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">vierkantswortel van <i>nombre </i>als <i>nombre </i>≥ 0</div><div style="margin:0 0 0.5em 0">-1 als <i>nombre</i>&lt;0</div><div style="margin:0 0 0.5em 0">sqrt(16)=4</div></td></tr></table>
+
+<h3 id="432-functies-met-parameters-van-het-type-tekenreeks">4.3.2. <span style="color: #4f81bd">Functies met parameters van het type tekenreeks</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i><b>ascii_char</b></i><i>(getal)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">teken met code ASCII <i>nombre</i></div><div style="margin:0 0 0.5em 0">ascii_char(65) = &#x27;A&#x27;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>lower</b><i>(string)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">zet <i>chaine </i>in kleine letters</div><div style="margin:0 0 0.5em 0">lower(&#x27;INFO&#x27;)=&#x27;info&#x27;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>ltrim</b><i>(string)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Left Trim - De spaties vóór de tekst van <i>chaine </i>worden verwijderd:</div><div style="margin:0 0 0.5em 0">ltrim(&#x27;  kitten&#x27;)=&#x27;kitten&#x27;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>replace</b><i>(string1,string2,string3)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">vervangt <i>chaine2 </i>door <i>chaine3 </i>in <i>chaine1</i>.</div><div style="margin:0 0 0.5em 0">replace(&#x27;kat en hond&#x27;,&#x27;kat&#x27;,&#x27;**&#x27;)=&#x27;**at en **ien&#x27;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>rtrim</b><i>(string1, string2)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Right Trim - hetzelfde als ltrim, maar aan de rechterkant</div><div style="margin:0 0 0.5em 0">rtrim(&#x27;kat  &#x27;)=&#x27;kat&#x27;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>substr</b><i>(string, p, q)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">deelreeks van <i>chaine </i>die begint op positie <i>p </i>en eindigt op positie <i>q.</i></div><div style="margin:0 0 0.5em 0">substr(&#x27;chaton&#x27;,3,5)=&#x27;ato&#x27;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>ascii_val</b><i>(teken)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">code ASCII van <i>caractère</i></div><div style="margin:0 0 0.5em 0">ascii_val(&#x27;A&#x27;) = 65</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>strlen(</b><i>string)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">aantal tekens van <i>chaine</i></div><div style="margin:0 0 0.5em 0">strlen(&#x27;kitten&#x27;) = 6</div></td></tr></table>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 Ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
